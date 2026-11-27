@@ -38,7 +38,7 @@ async function run() {
 
         await MongoDBAtlasVectorSearch.fromDocuments(docs, embeddings, {
           collection: collection,
-          indexName: "vector_index",
+          indexName:"ai_index",
           textKey: "text",
           embeddingKey: "embedding",
         });

@@ -11,7 +11,7 @@ const client = new MongoClient(mongoUri);
 async function runQuery() {
   try{
     await client.connect();
-    const collection = client.db("ghraphrag").collection("documents");
+    const collection = client.db("graphrag").collection("documents");
 
     const embeddings = new OllamaEmbeddings({
       model:"nomic-embed-text",
@@ -20,7 +20,7 @@ async function runQuery() {
     
     const vectorStore = new MongoDBAtlasVectorSearch(embeddings, {
       collection: collection,
-      indexName:"vector_index",
+      indexName:"ai_index",
       textKey:"text",
       embeddingKey:"embedding",
     });
