@@ -1,11 +1,12 @@
 const dns = require('dns');
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
+require('dotenv').config();
 const {OllamaEmbeddings} = require("@langchain/ollama");
 const {MongoDBAtlasVectorSearch} = require("@langchain/mongodb");
 const {MongoClient} = require("mongodb");
 
-const mongoUri = "mongodb+srv://ce4052025_db_user:a2fnRRp0lIG4GXd6@graphrag.ly0yyez.mongodb.net/";
+const mongoUri = process.env.MONGO_URI;
 const client = new MongoClient(mongoUri);
 
 async function runQuery() {
@@ -15,7 +16,7 @@ async function runQuery() {
 
     const embeddings = new OllamaEmbeddings({
       model:"nomic-embed-text",
-      baseUrl:"http://localhost:11434"
+      baseUrl:process.env.OLLAMA_BASE_URL
     });
     
     const vectorStore = new MongoDBAtlasVectorSearch(embeddings, {

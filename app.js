@@ -1,16 +1,17 @@
 const dns = require('dns');
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
+require('dotenv').config();
 const express = require("express");
 const app = express();
 const {createClient} = require("redis");
-const PORT = 3000;
+const PORT = process.env.PORT;
 const {MongoClient} = require("mongodb");
 
 const redisClient = createClient({
-    url: "redis://default:YLzwo1NvUiDTngdpwE9iqarSdZPKxJ74@haircut-quill-pin-15285.db.redis.io:13836"
+    url: process.env.REDIS_URI
 });
-const mongoUri = "mongodb+srv://ce4052025_db_user:a2fnRRp0lIG4GXd6@graphrag.ly0yyez.mongodb.net/";
+const mongoUri = process.env.MONGO_URI;
 const mongoClient = new MongoClient(mongoUri);
 
 redisClient.on('error', (err) => console.log('Redis Client Error', err));
@@ -39,7 +40,7 @@ const slidingWindowScript = `
 `
 
 async function rateLimiter(req,res,next) {
-  const uuserIp = req.ip;
+  const uuserIp = req.ip;7
   const now = Date.now();
   const windowMs = 60000;
   const limit = 5;

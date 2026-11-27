@@ -1,6 +1,7 @@
 const dns = require('dns');
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
+require('dotenv').config();
 const fs = require('fs');
 const pdf = require('pdf-parse');
 const { RecursiveCharacterTextSplitter } = require('@langchain/textsplitters');
@@ -8,7 +9,7 @@ const { MongoDBAtlasVectorSearch } = require("@langchain/mongodb");
 const {  OllamaEmbeddings } = require("@langchain/ollama");
 const {MongoClient} = require("mongodb");
 
-const mongoUri = "mongodb+srv://ce4052025_db_user:a2fnRRp0lIG4GXd6@graphrag.ly0yyez.mongodb.net/";
+const mongoUri = process.env.MONGO_URI;
 const mongoClient = new MongoClient(mongoUri);
 
 async function run() {
@@ -33,7 +34,7 @@ async function run() {
 
         const embeddings = new OllamaEmbeddings({
           model: "nomic-embed-text",
-          baseUrl: "http://localhost:11434"
+          baseUrl: process.env.OLLAMA_BASE_URL
         });
 
         await MongoDBAtlasVectorSearch.fromDocuments(docs, embeddings, {
