@@ -26,7 +26,7 @@ async function runQuery() {
       embeddingKey:"embedding",
     });
     
-    const question = "What are the primary financial risks or uncertainties mentioned?";
+    const question = "Annual budget spent at deep mind research?";
     const results = await vectorStore.similaritySearch(question,2);
 
        
