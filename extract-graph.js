@@ -6,14 +6,14 @@ const fs = require('fs');
 
 const pdf = require('pdf-parse');
 const {RecursiveCharacterTextSplitter} = require('@langchain/textsplitters');
-const {ChatOllama} = require('@/langchain/ollama');
+const {ChatOllama} = require('@langchain/ollama');
 const PdfParse = require("pdf-parse");
 
 async function main() {
   console.log("1. Parsing and chunking PDF...");
   const dataBuffer = fs.readFileSync('2023-24 Financial Statement.pdf');
-  const parser = new PdfParse({data: dataBuffer});
-  const result = await parser.getText();
+  const result = await pdf(dataBuffer);
+
 
   const splitter = new RecursiveCharacterTextSplitter({
     chunkSize:1000,
