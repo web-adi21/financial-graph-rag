@@ -3,7 +3,7 @@ dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 require('dotenv').config();
 const neo4j = require('neo4j-driver');
-
+ 
 const driver = neo4j.driver(
     process.env.NEO4J_URI,
     neo4j.auth.basic(process.env.NEO4J_USERNAME, process.env.NEO4J_PASSWORD)
@@ -26,6 +26,19 @@ async function runCypher() {
                 orgName: "St Barnabas CE Multi Academy Trust",
                 riskName: "Cyber Security",
                 severity: "High"
+            }
+        );
+        
+        await session.run(
+            `
+            MERGE (org:Organization {name: $orgName})
+            MERGE (risk:Risk {name: $riskName})
+            MERGE (org)-[:FACES_RISK {severity: $severity}]->(risk)
+            `,
+            {
+                orgName: "niamt",
+                riskName: "Cyber Security",
+                severity: "medium"
             }
         );
 
