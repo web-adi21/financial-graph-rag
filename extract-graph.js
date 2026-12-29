@@ -23,12 +23,12 @@ async function main() {
 
   console.log(`2. Total chunks: ${docs.length}`);
     const llm = new ChatOllama({
-      model:"qwen2.5",
-      baseUrl: process.env.OLLAMA_BASE_URL || "http://localhost:11434",
-      temperature: 0,
-      format: "json",
-    });
-
+  model: "qwen2.5",
+  baseUrl: process.env.OLLAMA_BASE_URL || "http://localhost:11434",
+  temperature: 0,
+  format: "json",
+  numPredict: 512,
+});
     const buildPrompt = (currentChunk , prevChunkTail) => `
 Extract key financial and governance entities and their relationships from the CURRENT TEXT below.
 Use ONLY these entity labels: Organization, Risk, Person, Committee, Control.

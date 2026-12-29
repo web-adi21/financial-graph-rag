@@ -1,0 +1,1109 @@
+{
+  "lastChunk": 40,
+  "triples": [
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 0
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 1
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Committee",
+      "targetLabel": "Committee",
+      "chunk": 1
+    },
+    {
+      "source": "Committee",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 1
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "Griffin",
+      "targetLabel": "Organization",
+      "chunk": 1
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 2
+    },
+    {
+      "source": "Powers",
+      "sourceLabel": "Person",
+      "relationship": "OVERSEES",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 2
+    },
+    {
+      "source": "L Sabine",
+      "sourceLabel": "Person",
+      "relationship": "OVERSEES",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 2
+    },
+    {
+      "source": "J Godding",
+      "sourceLabel": "Person",
+      "relationship": "OVERSEES",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 2
+    },
+    {
+      "source": "Griffin",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 2
+    },
+    {
+      "source": "Lloyds Bank Plc",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 2
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 3
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 4
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Trustees",
+      "targetLabel": "Committee",
+      "chunk": 4
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 4
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OPERATES",
+      "target": "Thirteen Primary Academies",
+      "targetLabel": "Organization",
+      "chunk": 4
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Trust Deed",
+      "targetLabel": "Control",
+      "chunk": 5
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Charitable Company",
+      "targetLabel": "Organization",
+      "chunk": 5
+    },
+    {
+      "source": "Charitable Company",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 5
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "Insurance",
+      "targetLabel": "Control",
+      "chunk": 5
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Board",
+      "targetLabel": "Committee",
+      "chunk": 6
+    },
+    {
+      "source": "Board",
+      "sourceLabel": "Committee",
+      "relationship": "OPERATES",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 6
+    },
+    {
+      "source": "Board",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Chair and Head of Governance",
+      "targetLabel": "Person",
+      "chunk": 7
+    },
+    {
+      "source": "Board",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Skills Gap",
+      "targetLabel": "Risk",
+      "chunk": 7
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Board Of Trustees",
+      "targetLabel": "Committee",
+      "chunk": 8
+    },
+    {
+      "source": "Board Of Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 8
+    },
+    {
+      "source": "Board Of Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Staff Costs",
+      "targetLabel": "Risk",
+      "chunk": 8
+    },
+    {
+      "source": "Board Of Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Risk Register",
+      "targetLabel": "Risk",
+      "chunk": 8
+    },
+    {
+      "source": "Trust Board",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 11
+    },
+    {
+      "source": "Trust Board",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Staff Costs",
+      "targetLabel": "Risk",
+      "chunk": 11
+    },
+    {
+      "source": "CEO Performance Management Committee",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "CEO Salary Change Risk",
+      "targetLabel": "Risk",
+      "chunk": 11
+    },
+    {
+      "source": "Pay Committee",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Employee Salary Change Risk",
+      "targetLabel": "Risk",
+      "chunk": 11
+    },
+    {
+      "source": "Pay Committee",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 12
+    },
+    {
+      "source": "Pay Committee",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Staff Costs",
+      "targetLabel": "Risk",
+      "chunk": 12
+    },
+    {
+      "source": "Pay Committee",
+      "sourceLabel": "Committee",
+      "relationship": "OVERSEES",
+      "target": "Senior Leadership Team",
+      "targetLabel": "Organization",
+      "chunk": 12
+    },
+    {
+      "source": "Pay Committee",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Recruitment Risk",
+      "targetLabel": "Risk",
+      "chunk": 12
+    },
+    {
+      "source": "Pay Committee",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Performance Management Risk",
+      "targetLabel": "Risk",
+      "chunk": 12
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 12
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Staff Costs",
+      "targetLabel": "Risk",
+      "chunk": 12
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Recruitment Risk",
+      "targetLabel": "Risk",
+      "chunk": 12
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Performance Management Risk",
+      "targetLabel": "Risk",
+      "chunk": 12
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 13
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Family Of Academies",
+      "targetLabel": "Organization",
+      "chunk": 14
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Discrimination Risk",
+      "targetLabel": "Risk",
+      "chunk": 14
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "USES_CONTROL",
+      "target": "Due Diligence Process",
+      "targetLabel": "Control",
+      "chunk": 14
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 15
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 16
+    },
+    {
+      "source": "Leadership Team",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Phase Leaders",
+      "targetLabel": "Organization",
+      "chunk": 16
+    },
+    {
+      "source": "Phase Leaders",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Staff Costs",
+      "targetLabel": "Risk",
+      "chunk": 16
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Person",
+      "relationship": "OVERSEES",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 16
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "Structured Development And Improvement Process",
+      "targetLabel": "Control",
+      "chunk": 16
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 17
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 17
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "Charities Act 2006",
+      "targetLabel": "Control",
+      "chunk": 17
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 18
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Staff Costs",
+      "targetLabel": "Risk",
+      "chunk": 18
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 19
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Committed Staff",
+      "targetLabel": "Person",
+      "chunk": 19
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Trust Risk Register",
+      "targetLabel": "Risk",
+      "chunk": 20
+    },
+    {
+      "source": "Senior Leadership Team",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Trust Risk Register",
+      "targetLabel": "Risk",
+      "chunk": 20
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Trust Risk Register",
+      "targetLabel": "Risk",
+      "chunk": 20
+    },
+    {
+      "source": "Internal Controls",
+      "sourceLabel": "Control",
+      "relationship": "MITIGATES",
+      "target": "Trust Risk Register",
+      "targetLabel": "Risk",
+      "chunk": 20
+    },
+    {
+      "source": "Internal Controls",
+      "sourceLabel": "Control",
+      "relationship": "USES_CONTROL",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 20
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Askel Veur",
+      "targetLabel": "Organization",
+      "chunk": 21
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 21
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 22
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Underperforming In Mathematics",
+      "targetLabel": "Risk",
+      "chunk": 23
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Combined Result Below National Average",
+      "targetLabel": "Risk",
+      "chunk": 23
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 24
+    },
+    {
+      "source": "Board Of Trustees",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 24
+    },
+    {
+      "source": "Board Of Trustees",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 24
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 25
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 26
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 27
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Committee",
+      "targetLabel": "Committee",
+      "chunk": 27
+    },
+    {
+      "source": "Committee",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 27
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 28
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Restricted Funds",
+      "targetLabel": "Control",
+      "chunk": 28
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Unrestricted Fund Balances",
+      "targetLabel": "Control",
+      "chunk": 28
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Long Term Strategy",
+      "targetLabel": "Control",
+      "chunk": 28
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OPERATES",
+      "target": "Fixed Assets",
+      "targetLabel": "Control",
+      "chunk": 28
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 29
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Trustees",
+      "targetLabel": "Committee",
+      "chunk": 29
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 29
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "USES_CONTROL",
+      "target": "Reserves",
+      "targetLabel": "Control",
+      "chunk": 29
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "USES_CONTROL",
+      "target": "Budgets",
+      "targetLabel": "Control",
+      "chunk": 29
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Drop In Pupil Numbers",
+      "targetLabel": "Risk",
+      "chunk": 30
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Subsequent GAG Income Reduction",
+      "targetLabel": "Risk",
+      "chunk": 30
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Cost Of Staff Salaries",
+      "targetLabel": "Risk",
+      "chunk": 30
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Risk Management Policy And Framework",
+      "targetLabel": "Control",
+      "chunk": 30
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "Risk Register",
+      "targetLabel": "Control",
+      "chunk": 30
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Drop In Pupil Numbers",
+      "targetLabel": "Risk",
+      "chunk": 31
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Gag Income Reduction",
+      "targetLabel": "Risk",
+      "chunk": 31
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Staff Salaries",
+      "targetLabel": "Risk",
+      "chunk": 31
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Drop In Pupil Numbers",
+      "targetLabel": "Risk",
+      "chunk": 31
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Staff Salaries",
+      "targetLabel": "Risk",
+      "chunk": 31
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "Current Account Balance",
+      "targetLabel": "Control",
+      "chunk": 31
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "Risk Free Deposits",
+      "targetLabel": "Control",
+      "chunk": 31
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Pension Fund",
+      "targetLabel": "Risk",
+      "chunk": 32
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Achieving Improved Educational Outcomes",
+      "targetLabel": "Risk",
+      "chunk": 32
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Getting All Schools To Good (Or Better)",
+      "targetLabel": "Risk",
+      "chunk": 32
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Unexpected Emergencies",
+      "targetLabel": "Risk",
+      "chunk": 33
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Delays Between Spending And Receipt Of Grants",
+      "targetLabel": "Risk",
+      "chunk": 33
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Free Reserves Falling Significantly Below £650,000",
+      "targetLabel": "Risk",
+      "chunk": 34
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Trustees",
+      "targetLabel": "Committee",
+      "chunk": 34
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Free Reserves Falling Significantly Below £650,000",
+      "targetLabel": "Risk",
+      "chunk": 34
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "Local Government Pension Scheme (Lgps)",
+      "targetLabel": "Control",
+      "chunk": 34
+    },
+    {
+      "source": "Local Government Pension Scheme (Lgps)",
+      "sourceLabel": "Control",
+      "relationship": "MITIGATES",
+      "target": "No Actual Cash Flow Surplus",
+      "targetLabel": "Risk",
+      "chunk": 34
+    },
+    {
+      "source": "Local Government Pension Scheme (Lgps)",
+      "sourceLabel": "Control",
+      "relationship": "MITIGATES",
+      "target": "No Direct Impact On Free Reserves",
+      "targetLabel": "Risk",
+      "chunk": 34
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 35
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Cash Flow Surplus Risk",
+      "targetLabel": "Risk",
+      "chunk": 35
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Investment Policy",
+      "targetLabel": "Control",
+      "chunk": 35
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "Cautious And Risk Averse Approach",
+      "targetLabel": "Control",
+      "chunk": 35
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Social, Environmental Or Ethical Considerations",
+      "targetLabel": "Risk",
+      "chunk": 36
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 37
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Risk Register",
+      "targetLabel": "Control",
+      "chunk": 37
+    },
+    {
+      "source": "Risk Register",
+      "sourceLabel": "Control",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 37
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OVERSEES",
+      "target": "Key Controls And Procedures",
+      "targetLabel": "Control",
+      "chunk": 37
+    },
+    {
+      "source": "Key Controls And Procedures",
+      "sourceLabel": "Control",
+      "relationship": "MITIGATES",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 37
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 38
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Roll Fall Risk",
+      "targetLabel": "Risk",
+      "chunk": 38
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Staff Costs",
+      "targetLabel": "Control",
+      "chunk": 38
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Staff Recruitment Risk",
+      "targetLabel": "Risk",
+      "chunk": 38
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Staff Package Attractiveness",
+      "targetLabel": "Control",
+      "chunk": 38
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Staff Costs",
+      "targetLabel": "Risk",
+      "chunk": 39
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern Risk",
+      "targetLabel": "Risk",
+      "chunk": 39
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Statutory Legislation Compliance Risk",
+      "targetLabel": "Risk",
+      "chunk": 39
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Cyber Attack Risk",
+      "targetLabel": "Risk",
+      "chunk": 39
+    },
+    {
+      "source": "Governance Officer",
+      "sourceLabel": "Person",
+      "relationship": "MITIGATES",
+      "target": "Statutory Legislation Compliance Risk",
+      "targetLabel": "Risk",
+      "chunk": 39
+    },
+    {
+      "source": "IT Support Function",
+      "sourceLabel": "Organization",
+      "relationship": "MITIGATES",
+      "target": "Cyber Attack Risk",
+      "targetLabel": "Risk",
+      "chunk": 39
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Cyber",
+      "targetLabel": "Risk",
+      "chunk": 40
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Going Concern",
+      "targetLabel": "Risk",
+      "chunk": 40
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Staff Costs",
+      "targetLabel": "Risk",
+      "chunk": 40
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "FACES_RISK",
+      "target": "Maintenance Failure",
+      "targetLabel": "Risk",
+      "chunk": 40
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "OVERSEES",
+      "target": "St Barnabas CE Multi Academy Trust",
+      "targetLabel": "Organization",
+      "chunk": 40
+    },
+    {
+      "source": "Trustees",
+      "sourceLabel": "Committee",
+      "relationship": "MITIGATES",
+      "target": "Maintenance Failure",
+      "targetLabel": "Risk",
+      "chunk": 40
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "USES_CONTROL",
+      "target": "Risk Register",
+      "targetLabel": "Control",
+      "chunk": 40
+    },
+    {
+      "source": "St Barnabas CE Multi Academy Trust",
+      "sourceLabel": "Organization",
+      "relationship": "OPERATES",
+      "target": "Board Meetings",
+      "targetLabel": "Control",
+      "chunk": 40
+    }
+  ]
+}
