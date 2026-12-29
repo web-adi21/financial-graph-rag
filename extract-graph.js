@@ -8,7 +8,6 @@ const neo4j = require('neo4j-driver');
 const pdf = require('pdf-parse');
 const {RecursiveCharacterTextSplitter} = require('@langchain/textsplitters');
 const {ChatOllama} = require('@langchain/ollama');
-const PdfParse = require("pdf-parse");
 
 async function main() {
   console.log("1. Parsing and chunking PDF...");
@@ -23,13 +22,10 @@ async function main() {
   const docs = await splitter.createDocuments([result.text]);
 
 
-  let targetIndex = docs.findIndex(d => d.pageContent.toLowerCase().includes('principal risks'));
+  let targetIndex = docs.findIndex(d => d.pageContent.toLowerCase().includes('abra kadabra'));
   if (targetIndex === -1) targetIndex = 0;
-  const currentChunk = docs[targetIndex].pageContent
-  const prevChunkTail = targetIndex > 0 ? docs[targetIndex - 1].pageContent.slice(-300) : "None (start of document)";
 
-  console.log(`2. Total chunks: ${docs.length}. Testing chunk index ${targetIndex}:\n`);
-    console.log(currentChunk.slice(0, 400) + "...\n");
+  console.log(`2. Total chunks: ${docs.length}. Starting 5-chunk batch at chunk ${targetIndex}...`);
 
     const llm = new ChatOllama({
       model:"qwen2.5",
@@ -38,10 +34,10 @@ async function main() {
       format: "json",
     });
 
-    const prompt = `
+    const buildPrompt = (currentChunk , prevChunkTail) => `
 Extract key financial and governance entities and their relationships from the CURRENT TEXT below.
-Use ONLY these entity labels: Organization, Risk, Person, Committee, Policy, Control.
-Use ONLY these relationship types: FACES_RISK, OVERSEES, MITIGATES, HAS_POLICY, OPERATES.
+Use ONLY these entity labels: Organization, Risk, Person, Committee, Control.
+Use ONLY these relationship types: FACES_RISK, OVERSEES, MITIGATES, USES_CONTROL, OPERATES.
 Do NOT extract generic pronouns like "it", "they", "this", or "the company". Use the full entity name when clear from context.
 Skip anything not directly written. Do not make up names, and write 'St Barnabas CE Multi Academy Trust' instead of 'Academy Trust'
 Keep every source and target short (1 to 4 words max, NO full sentences), and use Title Case (e.g., "Risk Register", "Going Concern Risk", "Staff Costs").
@@ -67,59 +63,68 @@ ${currentChunk}
 `;
 
 
-console.log("3. Calling local qwen2.5 (typically takes 15 - 45 s)...");
-const response = await llm.invoke(prompt);
 
-console.log("\n--- RAW MODEL OUTPUT ---");
-    console.log(response.content);
+  const labels = new Set(['Organization', 'Risk', 'Control', 'Person', 'Committee']);
+  const rels = new Set(['FACES_RISK', 'OVERSEES', 'MITIGATES', 'USES_CONTROL', 'OPERATES']);
+  const norm = s => typeof s !== 'string' ? '' :
+      /^((the )?(academy )?trust|st barnabas\b.*\btrust)$/i.test(s.trim())
+          ? 'St Barnabas CE Multi Academy Trust' : s.trim();
 
-   try {
-    const parsed = JSON.parse(response.content);
-    console.log(`\nParsed cleanly! Found ${parsed.triples?.length || 0} raw triples.`);
+  const start = targetIndex; 
+  const end = Math.min(start + 5, docs.length);
+  const allTriples = [];
 
-   
-    const labels = new Set(['Organization', 'Risk', 'Control', 'Person', 'Committee']);
-    const rels = new Set(['FACES_RISK', 'OVERSEES', 'MITIGATES', 'USES_CONTROL', 'OPERATES']);
-    const norm = s => typeof s !== 'string' ? '' :
-        /^((the )?(academy )?trust|st barnabas\b.*\btrust)$/i.test(s.trim())
-    ? 'St Barnabas CE Multi Academy Trust' : s.trim();
 
-    const clean = (parsed.triples || []).filter(Boolean)
-        .map(t => ({ ...t, source: norm(t.source), target: norm(t.target) }))
-        .filter(t => t.source && t.target && t.source.toLowerCase() !== t.target.toLowerCase()
-            && labels.has(t.sourceLabel) && labels.has(t.targetLabel) && rels.has(t.relationship)&& t.source.length <= 50 && t.target.length <= 50);
+  const driver = neo4j.driver(
+      process.env.NEO4J_URI,
+      neo4j.auth.basic(process.env.NEO4J_USERNAME, process.env.NEO4J_PASSWORD)
+  );
+  const session = driver.session();
 
-    console.log(`\nKept ${clean.length} clean triples:`);
-    console.log(clean);
-    const driver = neo4j.driver(process.env.NEO4J_URI, neo4j.auth.basic(process.env.NEO4J_USERNAME, process.env.NEO4J_PASSWORD));
+  try {
+      await driver.getServerInfo();
+      console.log("Connected to Neo4j successfully");
 
-    try{
-      session = driver.session();
-      console.log("Connected to neo4j successfully");
-    }catch (err) {
-      console.log("Error in connecting to Neo4j database", err.message);
-    }
 
-    try{
-      for(const t of clean){
-        await session.run(
-          `MERGE (s:${t.sourceLabel} {name: $source})
-           MERGE (e:${t.targetLabel} {name: $target})
-           MERGE (s)-[r:${t.relationship}]->(e)
-           ON CREATE SET r.chunk = $chunk`,
-           {source: t.source, target: t.target , chunk: neo4j.int(targetIndex)}
-        );
+      for (let i = start; i < end; i++) {
+          console.log(`\n[${i - start + 1}/${end - start}] Processing chunk ${i}...`);
+          const currentChunk = docs[i].pageContent;
+          const prevChunkTail = i > 0 ? docs[i - 1].pageContent.slice(-300) : "None (start of document)";
+
+        
+          try {
+              const response = await llm.invoke(buildPrompt(currentChunk, prevChunkTail));
+              const parsed = JSON.parse(response.content);
+
+              const clean = (parsed.triples || []).filter(Boolean)
+                  .map(t => ({ ...t, source: norm(t.source), target: norm(t.target) }))
+                  .filter(t => t.source && t.target && t.source.toLowerCase() !== t.target.toLowerCase()
+                      && labels.has(t.sourceLabel) && labels.has(t.targetLabel) && rels.has(t.relationship)
+                      && t.source.length <= 50 && t.target.length <= 50);
+
+              for (const t of clean) {
+                  await session.run(
+                      `MERGE (s:${t.sourceLabel} {name: $source})
+                       MERGE (e:${t.targetLabel} {name: $target})
+                       MERGE (s)-[r:${t.relationship}]->(e)
+                       ON CREATE SET r.chunk = $chunk`,
+                      { source: t.source, target: t.target, chunk: neo4j.int(i) }
+                  );
+              }
+
+              allTriples.push(...clean.map(t => ({ ...t, chunk: i })));
+              console.log(`Saved ${clean.length} triples from chunk ${i}`);
+          } catch (err) {
+              console.error(`Skipped chunk ${i}:`, err.message);
+          }
       }
-      console.log(`\nSaved ${clean.length} triples to Neo4j!`);
-    } finally {
-        await session.close();
-        await driver.close();
-    }
 
-
-} catch (err) {
-    console.error("\nJSON Parse Error:", err.message);
-}
+      fs.writeFileSync('extracted-triples.json', JSON.stringify(allTriples, null, 2));
+      console.log(`\nDone! Saved backup to extracted-triples.json (${allTriples.length} triples).`);
+  } finally {
+      await session.close();
+      await driver.close();
+  }
 }
 
 main().catch(err => console.error("Extraction Error:", err));
