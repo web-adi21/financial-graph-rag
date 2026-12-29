@@ -31,7 +31,7 @@ async function main() {
     console.log(currentChunk.slice(0, 400) + "...\n");
 
     const llm = new ChatOllama({
-      model:"llama3.2",
+      model:"qwen2.5",
       baseUrl: process.env.OLLAMA_BASE_URL || "http://localhost:11434",
       temperature: 0,
       format: "json",
@@ -40,9 +40,10 @@ async function main() {
     const prompt = `
 Extract key financial and governance entities and their relationships from the CURRENT TEXT below.
 Use ONLY these entity labels: Organization, Risk, Person, Committee, Policy, Control.
-Use ONLY these relationship types: FACES_RISK, OVERSEES, MITIGATED_BY, MITIGATES, HAS_POLICY, GOVERNED_BY, OPERATES.
+Use ONLY these relationship types: FACES_RISK, OVERSEES, MITIGATES, HAS_POLICY, OPERATES.
 Do NOT extract generic pronouns like "it", "they", "this", or "the company". Use the full entity name when clear from context.
-
+Skip anything not directly written. Do not make up names, and write 'St Barnabas CE Multi Academy Trust' instead of 'Academy Trust'
+Keep every source and target short (1 to 4 words max, NO full sentences), and use Title Case (e.g., "Risk Register", "Going Concern Risk", "Staff Costs").
 Return ONLY valid JSON in this exact structure:
 {
   "triples": [
@@ -65,18 +66,33 @@ ${currentChunk}
 `;
 
 
-console.log("3. Calling local llama3.2 (typically takes 15 - 45 s)...");
+console.log("3. Calling local qwen2.5 (typically takes 15 - 45 s)...");
 const response = await llm.invoke(prompt);
 
 console.log("\n--- RAW MODEL OUTPUT ---");
     console.log(response.content);
 
-    try {
-        const parsed = JSON.parse(response.content);
-        console.log(`\nParsed cleanly! Found ${parsed.triples?.length || 0} raw triples.`);
-    } catch (err) {
-        console.error("\nJSON Parse Error:", err.message);
-    }
+   try {
+    const parsed = JSON.parse(response.content);
+    console.log(`\nParsed cleanly! Found ${parsed.triples?.length || 0} raw triples.`);
+
+   
+    const labels = new Set(['Organization', 'Risk', 'Control', 'Person', 'Committee']);
+    const rels = new Set(['FACES_RISK', 'OVERSEES', 'MITIGATES', 'USES_CONTROL', 'OPERATES']);
+    const norm = s => typeof s !== 'string' ? '' :
+        /^((the )?(academy )?trust|st barnabas\b.*\btrust)$/i.test(s.trim())
+    ? 'St Barnabas CE Multi Academy Trust' : s.trim();
+
+    const clean = (parsed.triples || []).filter(Boolean)
+        .map(t => ({ ...t, source: norm(t.source), target: norm(t.target) }))
+        .filter(t => t.source && t.target && t.source.toLowerCase() !== t.target.toLowerCase()
+            && labels.has(t.sourceLabel) && labels.has(t.targetLabel) && rels.has(t.relationship)&& t.source.length <= 50 && t.target.length <= 50);
+
+    console.log(`\nKept ${clean.length} clean triples:`);
+    console.log(clean);
+} catch (err) {
+    console.error("\nJSON Parse Error:", err.message);
+}
 }
 
 main().catch(err => console.error("Extraction Error:", err));
