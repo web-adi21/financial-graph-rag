@@ -4,6 +4,7 @@ dns.setServers(['8.8.8.8','8.8.4.4']);
 require('dotenv').config();
 const fs = require('fs');
 
+const neo4j = require('neo4j-driver');
 const pdf = require('pdf-parse');
 const {RecursiveCharacterTextSplitter} = require('@langchain/textsplitters');
 const {ChatOllama} = require('@langchain/ollama');
@@ -90,6 +91,32 @@ console.log("\n--- RAW MODEL OUTPUT ---");
 
     console.log(`\nKept ${clean.length} clean triples:`);
     console.log(clean);
+    const driver = neo4j.driver(process.env.NEO4J_URI, neo4j.auth.basic(process.env.NEO4J_USERNAME, process.env.NEO4J_PASSWORD));
+
+    try{
+      session = driver.session();
+      console.log("Connected to neo4j successfully");
+    }catch (err) {
+      console.log("Error in connecting to Neo4j database", err.message);
+    }
+
+    try{
+      for(const t of clean){
+        await session.run(
+          `MERGE (s:${t.sourceLabel} {name: $source})
+           MERGE (e:${t.targetLabel} {name: $target})
+           MERGE (s)-[r:${t.relationship}]->(e)
+           ON CREATE SET r.chunk = $chunk`,
+           {source: t.source, target: t.target , chunk: neo4j.int(targetIndex)}
+        );
+      }
+      console.log(`\nSaved ${clean.length} triples to Neo4j!`);
+    } finally {
+        await session.close();
+        await driver.close();
+    }
+
+
 } catch (err) {
     console.error("\nJSON Parse Error:", err.message);
 }
