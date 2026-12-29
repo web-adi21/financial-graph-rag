@@ -21,12 +21,7 @@ async function main() {
   });
   const docs = await splitter.createDocuments([result.text]);
 
-
-  let targetIndex = docs.findIndex(d => d.pageContent.toLowerCase().includes('abra kadabra'));
-  if (targetIndex === -1) targetIndex = 0;
-
-  console.log(`2. Total chunks: ${docs.length}. Starting 5-chunk batch at chunk ${targetIndex}...`);
-
+  console.log(`2. Total chunks: ${docs.length}`);
     const llm = new ChatOllama({
       model:"qwen2.5",
       baseUrl: process.env.OLLAMA_BASE_URL || "http://localhost:11434",
@@ -70,9 +65,16 @@ ${currentChunk}
       /^((the )?(academy )?trust|st barnabas\b.*\btrust)$/i.test(s.trim())
           ? 'St Barnabas CE Multi Academy Trust' : s.trim();
 
-  const start = targetIndex; 
-  const end = Math.min(start + 5, docs.length);
-  const allTriples = [];
+
+const FILE = 'checkpoint.json';
+const saved = fs.existsSync(FILE)
+    ? JSON.parse(fs.readFileSync(FILE, 'utf8'))
+    : { lastChunk: -1, triples: [] };
+
+const start = saved.lastChunk + 1;
+const end = docs.length;
+const allTriples = saved.triples;
+console.log(`Resuming from chunk ${start} of ${end}`);
 
 
   const driver = neo4j.driver(
@@ -87,7 +89,7 @@ ${currentChunk}
 
 
       for (let i = start; i < end; i++) {
-          console.log(`\n[${i - start + 1}/${end - start}] Processing chunk ${i}...`);
+          console.log(`\n[${i + 1}/${end}] Processing chunk ${i}...`);
           const currentChunk = docs[i].pageContent;
           const prevChunkTail = i > 0 ? docs[i - 1].pageContent.slice(-300) : "None (start of document)";
 
@@ -113,14 +115,15 @@ ${currentChunk}
               }
 
               allTriples.push(...clean.map(t => ({ ...t, chunk: i })));
+              fs.writeFileSync(FILE, JSON.stringify({ lastChunk: i, triples: allTriples }, null, 2));
               console.log(`Saved ${clean.length} triples from chunk ${i}`);
           } catch (err) {
               console.error(`Skipped chunk ${i}:`, err.message);
           }
       }
 
-      fs.writeFileSync('extracted-triples.json', JSON.stringify(allTriples, null, 2));
-      console.log(`\nDone! Saved backup to extracted-triples.json (${allTriples.length} triples).`);
+     
+      console.log(`\nDone! Saved backup to checkpoint.json (${allTriples.length} triples).`);
   } finally {
       await session.close();
       await driver.close();
